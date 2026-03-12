@@ -1,0 +1,73 @@
+{% extends 'habitaciones/base.html' %}
+
+{% block contenido %}
+
+<h2>Consultar ocupacion</h2>
+
+<form method="GET">
+    <label>Seleccionar fecha:</label>
+    <input type="date" name="fecha" required>
+    <button type="submit">Consultar</button>
+</form>
+
+<br>
+
+{% if fecha %}
+
+<h3>Ocupacion para: {{ fecha }}</h3>
+<table class="table table-striped">
+
+    <tr>
+        <th>Habitacion</th>
+        <th>Estado</th>
+        <th>Cliente</th>
+        <th>Accion</th>
+    </tr>
+
+    {% for item  in ocupaciones %}
+
+    <tr>
+
+        <td>{{ item.habitacion.numero }}</td>
+
+        {% if item.reserva %}
+
+        <td>Ocupada</td>
+        <td>{{ item.reserva.cliente.nombre }}</td>
+
+        {% else %}
+
+        <td >Libre</td>
+        <td>-</td>
+
+        <td>
+            <a href="{% url  'crear_reserva' %}?habitacion.id={{ habitacion.id }}&fecha={{fecha}}"
+            class="btn btn-sm btn-success">
+            Reservar
+            </a>
+        </td>
+
+         {% comment %} {% endif %}
+
+         {% if item.observaciones %}
+            <td>{{ item.observaciones }}</td>
+         {% endif %}
+
+         {% if item.habitacion.observaciones %}
+            <td>{{ item.habitacion.observaciones }}</td>
+         {% endif %}
+
+         {% if item.habitacion.especificaciones %}
+            <td>{{ item.habitacion.especificaciones }}</td> {% endcomment %}
+
+        {% endif %}
+
+    </tr>
+    {% endfor %}
+
+    </table>
+
+{% endif %}
+{% endblock %}
+
+

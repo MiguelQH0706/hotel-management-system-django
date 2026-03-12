@@ -1,0 +1,15 @@
+{% extends 'habitaciones/base.html' %}
+
+{% block contenido %}
+
+<h1> Editar Habitacion </h1>
+<form method= "POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    
+    <button type="submit" class="btn btn-primary">Guardar cambios</button>
+</form>
+<p></p>
+<a href="{% url 'lista_habitaciones' %}" class="btn btn-secondary">Cancelar</a>
+
+{% endblock %}

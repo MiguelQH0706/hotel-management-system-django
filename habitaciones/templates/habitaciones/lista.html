@@ -1,0 +1,75 @@
+{% extends 'habitaciones/base.html' %}
+
+{% block contenido %}
+    <h1>Lista de Habitaciones</h1>
+    <a href="{% url 'crear_habitacion' %}" class="btn btn-primary">Crear Habitación</a>
+
+    <br><br>
+    <table class="table table-striped">
+        <tr>
+            <th>Número</th>
+            <th>Tipo</th>
+            <th>Precio</th>
+            <th>Estado</th>
+            <th>Especificaciones</th>
+            <th>Cliente</th>
+            <th>Acciones</th>
+        </tr>
+        {% for habitacion in habitaciones %}
+        <tr>
+            <td>{{ habitacion.numero }}</td>
+            <td>{{ habitacion.tipo }}</td>
+            <td>{{ habitacion.precio }}</td>
+            <td>{{ habitacion.estado }}</td>
+            <td>{{ habitacion.especificaciones }}</td>
+            <td>{% if habitacion.cliente %}{{ habitacion.cliente.nombre }}
+                {% endif %}
+            </td>
+            <td>
+                <a href="{% url 'editar_habitacion' habitacion.id %}" class="btn btn-sm btn-warning">Editar</a>
+                <a href="{% url 'eliminar_habitacion' habitacion.id %}" class="btn btn-sm btn-danger">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% endblock %}
+
+    
+
+    {% comment %} <ul>
+        {% for habitacion in habitaciones %}
+            <li>
+                {{ habitacion.numero }}
+                <a href="{% url 'editar_habitacion' habitacion.id %}">Editar</a>
+                <a href="{% url 'eliminar_habitacion' habitacion.id %}">
+                    Eliminar
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+{% endblock %} {% endcomment %}
+
+{% comment %} <html>
+<head>
+    <title>Habitaciones</title>
+    <a href="{% url 'crear_habitacion' %}">Crear Habitación</a>
+</head>
+<body>
+    <h1>Lista de Habitaciones</h1>
+    <ul>
+        {% for habitacion in habitaciones %}
+            <li>
+                {{ habitacion.numero }} - {{ habitacion.estado }} - {{ habitacion.precio }}
+                <a href="{% url 'editar_habitacion' habitacion.id %}">
+                    Editar
+
+                <a href="{% url 'eliminar_habitacion' habitacion.id %}">
+                    Eliminar
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html> {% endcomment %}
+
+    

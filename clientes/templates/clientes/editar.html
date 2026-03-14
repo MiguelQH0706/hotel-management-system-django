@@ -2,9 +2,9 @@
 
 {% block contenido %}
     <h1>Editar Cliente</h1>
-    <form method="POST">
+    <form method="POST" enctype="multipart/form-data">
         {% csrf_token %}
         {{ form.as_p }}
-        <button type="submit" >Guardar cambios</button>
+        <button type="submit" class="btn btn-primary">Guardar cambios</button>
     </form>
 {% endblock %}

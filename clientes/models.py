@@ -6,6 +6,11 @@ class Cliente(models.Model):
     telefono = models.CharField(max_length=20, blank=True)
     email = models.EmailField(blank=True)
     observaciones = models.TextField(blank=True)
+    rut_facturacion = models.FileField(
+        upload_to='ruts_clientes/',
+        blank=True,
+        null=True
+    )
     
     def __str__(self):
         return self.nombre

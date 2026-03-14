@@ -7,4 +7,10 @@ class HabitacionForm(forms.ModelForm):
         fields = ['numero',
                   'tipo',
                   'precio']
+        
+        widgets = {
+            'numero': forms.NumberInput(attrs={'class': 'form-control'}),
+            'tipo': forms.TextInput(attrs={'class': 'form-control'}),
+            'precio': forms.NumberInput(attrs={'class': 'form-control'}),
+        }
         # '__all__'

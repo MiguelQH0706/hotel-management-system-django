@@ -9,7 +9,7 @@ def lista_clientes(request):
 def crear_cliente(request):
     
     if request.method == 'POST':
-        form = ClienteForm(request.POST)
+        form = ClienteForm(request.POST, request.FILES)
         if form.is_valid():
             form.save()
             return redirect('lista_clientes')
@@ -21,7 +21,7 @@ def editar_cliente(request, id):
     cliente = Cliente.objects.get(id=id)
     
     if request.method == 'POST':
-        form = ClienteForm(request.POST, instance=cliente)
+        form = ClienteForm(request.POST, request.FILES, instance=cliente)
         if form.is_valid():
             form.save()
             return redirect('lista_clientes')
@@ -31,5 +31,10 @@ def editar_cliente(request, id):
 
 def eliminar_cliente(request, id):
     cliente = Cliente.objects.get(id=id)
-    cliente.delete()
-    return redirect('lista_clientes')
+    
+    if request.method == 'POST':
+        cliente.delete()
+        return redirect('lista_clientes')
+    return render(request, 'clientes/eliminar.html', {'cliente': cliente})
+
+

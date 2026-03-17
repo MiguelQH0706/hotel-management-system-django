@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'habitaciones',
     'clientes',
     'reservas',
+    'empresas',
 ]
 
 MIDDLEWARE = [

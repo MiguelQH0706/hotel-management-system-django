@@ -24,6 +24,7 @@ urlpatterns = [
     path('habitaciones/', include('habitaciones.urls')),
     path('clientes/', include('clientes.urls')),
     path('reservas/', include('reservas.urls')),
+    path('', include('empresas.urls')),
 ]
 
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)    

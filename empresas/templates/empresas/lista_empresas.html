@@ -1,0 +1,44 @@
+{% extends 'habitaciones/base.html' %}
+
+{% block contenido %}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Empresas</h2>
+        <a href="{% url 'crear_empresa' %}" class="btn btn-primary">Crear Empresa</a>
+    </div>
+
+<div class="row">
+
+<p>
+
+<div class="row -4">
+
+{% for empresa in empresas %}
+
+<div class="col-md-3 mb-4">
+
+    <a href="{% url 'detalle_empresa' empresa.id %}" class="text-decoration-none text-dark;">  
+
+<div class="card shadow text-center h-100">
+    
+<div class="card-body">
+
+<div style="font-size:50px;">
+   
+</div>
+
+<h5 class="card-title mt-3">
+    {{ empresa.nombre }}
+</h5>
+
+</div>
+</div>
+</a>
+</div>
+
+{% endfor %}
+</div>
+</div>
+{% endblock %}
